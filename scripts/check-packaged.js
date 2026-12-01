@@ -78,8 +78,8 @@ try {
   };
   const shot = async (name) => {
     await sleep(350); // let focus rings and other short transitions settle
-    const reply = await send('Page.captureScreenshot', { format: 'png' });
-    if (reply.result?.data) await fs.writeFile(path.join(out, `${name}.png`), Buffer.from(reply.result.data, 'base64'));
+    const reply = await Promise.race([send('Page.captureScreenshot', { format: 'png' }), sleep(5000)]);
+    if (reply?.result?.data) await fs.writeFile(path.join(out, `${name}.png`), Buffer.from(reply.result.data, 'base64'));
   };
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 

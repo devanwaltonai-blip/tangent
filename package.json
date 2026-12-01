@@ -22,7 +22,7 @@
     "smoke": "electron scripts/smoke.js",
     "fonts": "node scripts/copy-fonts.js",
     "icon": "electron scripts/make-icon.js",
-    "dist": "electron-builder --win nsis --x64",
+    "dist": "electron-builder --win nsis --x64 --publish never",
     "check-dist": "node scripts/check-packaged.js",
     "site": "node scripts/serve-docs.js"
   },

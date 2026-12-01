@@ -1,0 +1,89 @@
+name: Build
+
+# On every push to main: run the tests, build the Windows installer, start the
+# packaged app and check it from the outside, then run the installer and check
+# the installed copy the same way.
+#
+# Pushing a tag such as v0.3.0 does all of that and then publishes the installer
+# as a GitHub Release. Nothing is signed yet; see "Installer" in the README.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore:
+      - 'docs/**'
+      - 'video/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # only used by the last step, to create the release
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Versions
+        shell: bash
+        run: |
+          node --version
+          npm --version
+          echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
+      - name: The tag must match package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $VERSION in package.json"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build the installer
+        run: npm run dist
+
+      - name: Check the packaged app
+        run: node scripts/check-packaged.js dist/win-unpacked/Tangent.exe
+
+      - name: Run the installer, then check the installed app
+        shell: pwsh
+        run: |
+          $installer = (Get-Item dist/Tangent-Setup-*.exe).FullName
+          $run = Start-Process -FilePath $installer -ArgumentList '/S' -Wait -PassThru
+          if ($run.ExitCode -ne 0) { throw "The installer exited with code $($run.ExitCode)" }
+          $installed = Join-Path $env:LOCALAPPDATA 'Programs\Tangent\Tangent.exe'
+          if (-not (Test-Path $installed)) { throw "Nothing was installed at $installed" }
+          node scripts/check-packaged.js "$installed"
+          if ($LASTEXITCODE -ne 0) { throw 'The installed app failed its checks' }
+
+      - name: Checksums
+        shell: bash
+        run: |
+          cd dist
+          ls -l Tangent-Setup-*.exe
+          sha256sum Tangent-Setup-*.exe | tee SHA256SUMS.txt
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed "s/{{version}}/$VERSION/g" .github/RELEASE_NOTES.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/Tangent-Setup-*.exe dist/SHA256SUMS.txt \
+            --verify-tag --title "Tangent $VERSION (unsigned preview)" --notes-file "$RUNNER_TEMP/notes.md"
