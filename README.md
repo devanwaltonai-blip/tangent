@@ -43,22 +43,29 @@ On first launch, pick one of the three bundled samples (Calc I, II, III).
 
 ## Installer
 
-There is no download yet; build it yourself with `npm run dist`. That produces a
-one-click, per-user Windows installer (about 113 MB): no administrator rights, it
-installs under the user's own profile, adds a Start-menu shortcut and an uninstaller,
-and registers `.hwx` so that double-clicking an assignment downloaded from the LMS
-opens it in the app.
+**[Download the latest installer](https://github.com/devanwaltonai-blip/tangent/releases/latest)**
+for Windows 10 and 11 (64-bit). It is an **unsigned preview**: Windows will warn
+about it, and may refuse it. Read the paragraph on signing below before you send it
+to anyone.
 
-What has been verified, on one Windows 11 PC: a packaged build starts in about half a
-second, serves itself from its sealed archive, loads its fonts, opens an assignment,
-builds a fraction from real key events and checks it. An earlier build of the
-installer was run silently: it finished in 18 s, and afterwards asking Windows to
-*open* a `.hwx` (what a double-click does) started the installed app with that
-file, including a file name with spaces; a second file went to the same window.
+It is a one-click, per-user installer: no administrator rights, it installs under
+the user's own profile, adds a Start-menu shortcut and an uninstaller, and registers
+`.hwx` so that double-clicking an assignment downloaded from the LMS opens it in
+the app.
+
+Each release is built by GitHub Actions from the tagged source
+(`.github/workflows/build.yml`), and the same run checks what it built before
+publishing it. It starts the packaged app and, from the outside, confirms that it
+serves itself from its sealed archive, loads its fonts, opens an assignment, builds
+a fraction from real key events and checks it, and opens the instructor screens.
+Then it runs the installer silently on the build machine and repeats those checks
+against the installed copy. `SHA256SUMS.txt` is published beside the installer.
+`npm run dist` builds the same installer locally.
 
 What is unconfirmed: the installer's visible, non-silent flow; the uninstaller; a
-Windows account whose name contains a space; anything on a second machine; and any
-packaged build of the current source.
+Windows account whose name contains a space; and opening a `.hwx` by double-click
+on a release build (that was verified once, on an earlier build installed by hand,
+including a file name with spaces and a second file going to the same window).
 
 **The builds are unsigned, and that is a blocker, not a nuisance.** A copy downloaded
 from the web gets the SmartScreen warning ("Windows protected your PC"), which can be
@@ -67,8 +74,8 @@ testing it let some unsigned builds run and refused another outright ("An Applic
 Control policy has blocked this file"). Which builds it lets through is not
 predictable, and it cannot be turned back on once a user turns it off, so asking
 students to disable it is not an answer. Signing the executable and the installer
-with a code-signing certificate is the first thing to sort out before this goes to
-anyone, which is why no installer is published here.
+with a code-signing certificate is the first thing to sort out before this goes to a
+class. Until then, anyone Smart App Control stops should run the app from source.
 
 The app's 0.8 MB of code rides on Electron's runtime, which is the other 112 MB.
 
@@ -333,8 +340,8 @@ reproduce, set the environment variable `SMOKE_FOOTPRINT=1` and run `npm run smo
 
 ## Not done yet
 
-- **Not signed, no updates.** There is a Windows installer (see above) but it is
-  unsigned: SmartScreen warns, and Smart App Control can refuse it outright. A macOS
+- **Not signed, no updates.** The Windows installer (see above) is unsigned:
+  SmartScreen warns, and Smart App Control can refuse it outright. A macOS
   build would need an Apple Developer account and notarization. There is no update
   channel: a new version means a new download.
 - **Tested on Windows only.** macOS and Linux are expected to work but are unverified,

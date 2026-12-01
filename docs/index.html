@@ -172,6 +172,12 @@ pre.source .dim { color: var(--faint); }
 
 /* ---------- Run it ---------- */
 .run { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: start; margin-top: 44px; }
+.get { display: flex; align-items: center; gap: 20px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 14px; background: var(--raised); }
+.get .btn { flex: none; }
+.get p { margin: 0; font-size: 15px; color: var(--muted); }
+.get b { color: var(--ink); font-weight: 600; }
+.or { margin: 26px 0 12px; font-size: 15px; color: var(--faint); }
+@media (max-width: 520px) { .get { flex-direction: column; align-items: flex-start; } }
 pre.shell { margin: 0; padding: 22px 24px; background: #1c1b19; color: #ece9e2; border-radius: 14px; font-size: 14.5px; line-height: 1.75; overflow-x: auto; box-shadow: var(--shadow); }
 @media (prefers-color-scheme: dark) { pre.shell { background: #0e0d0c; border: 1px solid var(--rule); } }
 pre.shell .c { color: #8f897d; }
@@ -245,9 +251,13 @@ footer a { color: var(--muted); }
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
         Watch the overview
       </button>
-      <a class="btn" href="https://github.com/devanwaltonai-blip/tangent">View the source on GitHub</a>
+      <a class="btn" href="https://github.com/devanwaltonai-blip/tangent/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn" href="https://github.com/devanwaltonai-blip/tangent">View the source</a>
     </div>
-    <p class="quiet">No server. No accounts. Free and open source.</p>
+    <p class="quiet">No server. No accounts. Free and open source. The download is an unsigned preview.</p>
 
     <figure class="film">
       <div class="frame">
@@ -389,23 +399,31 @@ answer: a</pre>
     <div class="section-head reveal">
       <span class="kicker">Run it</span>
       <h2>A proof of concept you can try today.</h2>
-      <p>It is early, and the page should say so. Here is how to run it, and where it stands.</p>
+      <p>It is early, and the page should say so. Here is how to get it, and where it stands.</p>
     </div>
     <div class="run reveal">
       <div>
+        <div class="get">
+          <a class="btn primary" href="https://github.com/devanwaltonai-blip/tangent/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+            Download for Windows
+          </a>
+          <p>An unsigned preview for Windows 10 and 11. Windows will warn before running it: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        </div>
+        <p class="or">Or run it from source:</p>
 <pre class="shell"><span class="c"># needs Node.js 20 or newer</span>
 git clone https://github.com/devanwaltonai-blip/tangent.git
 cd tangent
 npm install
 npm start</pre>
         <div class="actions" style="justify-content:flex-start; margin-top:22px">
-          <a class="btn primary" href="https://github.com/devanwaltonai-blip/tangent">Open the repository</a>
+          <a class="btn" href="https://github.com/devanwaltonai-blip/tangent">Open the repository</a>
           <a class="btn" href="https://github.com/devanwaltonai-blip/tangent#readme">Read the documentation</a>
         </div>
       </div>
       <ul class="status">
         <li><b>Tested on Windows 11 only.</b> macOS and Linux are expected to work and are unverified.</li>
-        <li><b>No installer to download yet.</b> Builds are unsigned, and Windows may refuse unsigned apps outright, so none is published. You can build one yourself.</li>
+        <li><b>The installer is not signed yet.</b> If Windows refuses it outright (Smart App Control), please don&rsquo;t switch that protection off, because it can&rsquo;t be switched back on. Run from source instead.</li>
         <li><b>No export has been imported into a live course.</b> Try one with a test student before trusting it.</li>
         <li><b>Accessibility is not audited,</b> and the exported PDF is not tagged.</li>
         <li>The full list is under <a href="https://github.com/devanwaltonai-blip/tangent#not-done-yet">Not done yet</a> in the documentation.</li>
