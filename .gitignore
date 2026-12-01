@@ -1,0 +1,20 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local branding: a school's name and logo are theirs, not part of this repository
+# (see assets/brand/README.md).
+assets/brand/brand.json
+assets/brand/logo*
+
+# The video's working files: recorded frames and renders are rebuilt by its scripts.
+video/public/rec/
+video/public/fonts/
+video/out/
+
+# Editor and assistant settings
+.claude/
+.vscode/

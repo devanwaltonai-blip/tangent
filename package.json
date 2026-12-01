@@ -1,0 +1,81 @@
+{
+  "name": "tangent",
+  "productName": "Tangent",
+  "version": "0.3.0",
+  "description": "Offline calculus homework: write math, check it, export a Canvas-ready PDF.",
+  "author": "Tangent contributors",
+  "license": "MIT",
+  "homepage": "https://devanwaltonai-blip.github.io/tangent/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devanwaltonai-blip/tangent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devanwaltonai-blip/tangent/issues"
+  },
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "smoke": "electron scripts/smoke.js",
+    "fonts": "node scripts/copy-fonts.js",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --win nsis --x64",
+    "check-dist": "node scripts/check-packaged.js",
+    "site": "node scripts/serve-docs.js"
+  },
+  "devDependencies": {
+    "@fontsource/stix-two-math": "^5.3.0",
+    "@fontsource/stix-two-text": "^5.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.tangent.homework",
+    "productName": "Tangent",
+    "copyright": "MIT licensed. STIX Two fonts under the SIL Open Font License.",
+    "asar": true,
+    "npmRebuild": false,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "samples/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "fileAssociations": [
+      {
+        "ext": "hwx",
+        "name": "Tangent assignment",
+        "description": "Tangent assignment",
+        "role": "Viewer"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Tangent-Setup-${version}.${ext}",
+      "shortcutName": "Tangent",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

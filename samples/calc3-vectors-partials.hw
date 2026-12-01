@@ -1,0 +1,62 @@
+title: Problem Set 2 — Vectors and Partial Derivatives
+course: Calculus III
+due: 2027-07-26
+attempts: 3
+feedback: instant
+
+---
+points: 3
+Let $u = <1, 2, 2>$ and $v = <3, 0, -4>$.
+
+**(a)** Find $u + 2v$.
+
+answer: <7, 2, -6>
+
+**(b)** Find the length of $u$.
+
+answer: |u| = 3
+
+**(c)** Find the dot product.
+
+answer: dot(u, v) = -5
+
+---
+points: 2
+A particle follows the helix $r(t) = <cos(t), sin(t), t>$.
+
+**(a)** Find the velocity.
+
+answer: r'(t) = <-sin(t), cos(t), 1>
+
+**(b)** Find the speed.
+
+answer: |r'(t)| = sqrt(2)
+
+---
+points: 2
+Let $f(x, y) = x^2 y + sin(x y)$. Find both first partial derivatives.
+
+answer: pderiv(f, x) = 2x y + y cos(x y)
+
+answer: pderiv(f, y) = x^2 + x cos(x y)
+
+---
+points: 1
+params: a = 1..3, b = 1..3
+Let $f(x, y, z) = x^2 + y^2 + z^2$. Find $grad(f)$ at the point $(a, b, 2)$.
+
+answer: <2a, 2b, 4>
+
+---
+points: 2
+Evaluate the iterated integral.
+
+$$int(int(x y, y, 0, x), x, 0, 1)$$
+
+answer: 1/8
+
+---
+points: 1
+The function $f(x, y) = x^2 - y^2$ has a critical point at the origin. Classify it.
+
+choice: Local minimum | Local maximum | *Saddle point

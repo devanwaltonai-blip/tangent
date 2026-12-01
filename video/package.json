@@ -1,0 +1,19 @@
+{
+  "name": "tangent-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The overview video for Tangent, built with Remotion from recordings of the real app.",
+  "scripts": {
+    "fonts": "node -e \"require('fs').cpSync('../assets/fonts', 'public/fonts', { recursive: true })\"",
+    "math": "node make-math.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render": "node render.mjs",
+    "frames": "node stills.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  }
+}

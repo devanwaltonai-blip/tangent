@@ -1,0 +1,73 @@
+title: Problem Set 3 — Limits and Derivatives
+course: Calculus I
+due: 2027-07-12
+attempts: 3
+feedback: instant
+
+---
+points: 1
+Evaluate the limit.
+
+$$lim((x^2 - 9)/(x - 3), x, 3)$$
+
+answer: 6
+
+---
+points: 1
+params: a = 2..9
+Evaluate the limit.
+
+$$lim(sin(a x)/x, x, 0)$$
+
+answer: a
+
+---
+points: 1
+Evaluate the limit. If it does not exist, enter DNE.
+
+$$lim(|x|/x, x, 0)$$
+
+answer: DNE
+
+---
+points: 2
+Differentiate $f(x) = x^3 sin(x)$.
+
+answer: f'(x) = 3x^2 sin(x) + x^3 cos(x)
+
+---
+points: 2
+Use the quotient rule to differentiate $g(x) = (x^2 + 1)/(x - 1)$.
+
+answer(domain=1.5..5): g'(x) = (x^2 - 2x - 1)/(x - 1)^2
+
+---
+points: 2
+params: a = 2..5
+Let $y = e^(a x^2)$. Find $deriv(y, x)$.
+
+answer: deriv(y, x) = 2a x e^(a x^2)
+
+---
+points: 1
+Find the slope of the tangent line to $y = sqrt(x)$ at $x = 4$.
+
+answer: 1/4
+
+---
+points: 2
+A particle moves along a line with position $s(t) = t^3 - 6t^2 + 9t$, where $t >= 0$ is measured in seconds.
+
+**(a)** Find the velocity.
+
+answer: v(t) = 3t^2 - 12t + 9
+
+**(b)** At what time $t > 2$ is the particle at rest?
+
+answer: t = 3
+
+---
+points: 1
+True or false: if $f'(c) = 0$, then $f$ has a local maximum or a local minimum at $x = c$.
+
+choice: True | *False

@@ -1,0 +1,70 @@
+title: Problem Set 5 — Integration and Series
+course: Calculus II
+due: 2027-07-19
+attempts: 3
+feedback: instant
+
+---
+points: 2
+Use integration by parts.
+
+$$int(x e^x, x)$$
+
+answer: x e^x - e^x + C
+
+---
+points: 2
+params: a = 2..6
+Evaluate the integral.
+
+$$int(cos(a x), x)$$
+
+answer: sin(a x)/a + C
+
+---
+points: 1
+Evaluate the definite integral. Give an exact value or at least four decimal places.
+
+$$int(1/(1 + x^2), x, 0, 1)$$
+
+answer: pi/4
+
+---
+points: 2
+Use partial fractions.
+
+$$int(1/(x^2 - 1), x)$$
+
+answer(domain=1.2..4): ln(|(x - 1)/(x + 1)|)/2 + C
+
+---
+points: 1
+Evaluate the improper integral.
+
+$$int(1/x^2, x, 1, inf)$$
+
+answer: 1
+
+---
+points: 2
+Consider the series $sum(1/n^2, n, 1, inf)$ and $sum((1/2)^n, n, 0, inf)$.
+
+**(a)** Does the first series converge?
+
+choice: *Converges | Diverges
+
+**(b)** Find the sum of the second series.
+
+answer: 2
+
+---
+points: 2
+The Maclaurin series of $e^x$ is $sum(c_n x^n, n, 0, inf)$. Find a formula for the coefficient.
+
+answer: c_n = 1/n!
+
+---
+points: 2
+The region under $y = sqrt(x)$ for $0 <= x <= 4$ is rotated about the $x$-axis. Find the volume of the solid.
+
+answer: V = 8 pi
